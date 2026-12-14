@@ -33,6 +33,11 @@ def validate(line: str) -> None:
     assert "two chargers" in line, "the escalation"
     assert line.endswith("a mint from March."), "the payoff lands last"
     assert len(line) == 135, "the tightened final length, no drift"
+    # Freshness guard: the brief bans the dog and traffic cliches, and
+    # this excuse must stay a bag story, spoken in one breath.
+    lowered = line.lower()
+    assert "traffic" not in lowered and "dog" not in lowered
+    assert 20 <= len(line.split()) <= 30, "one breath, spoken aloud"
 
 
 def main() -> None:
